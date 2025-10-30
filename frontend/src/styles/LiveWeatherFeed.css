@@ -1,0 +1,283 @@
+/* Live Weather Feed Styling */
+
+.live-feed-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  height: 100%;
+}
+
+.feed-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.status-indicator::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.connected {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-indicator.connected::before {
+  background: #28a745;
+}
+
+.status-indicator.disconnected {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-indicator.disconnected::before {
+  background: #dc3545;
+  animation: none;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.feed-count {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+}
+
+.live-feed {
+  height: 600px;
+  overflow-y: auto;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  padding: 15px;
+  background: #fafbfc;
+}
+
+.live-feed::-webkit-scrollbar {
+  width: 8px;
+}
+
+.live-feed::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.live-feed::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.live-feed::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feed-item {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  border-left: 4px solid transparent;
+}
+
+.feed-item:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  transform: translateX(2px);
+}
+
+.feed-item-new {
+  border-left-color: #28a745;
+  animation: slideIn 0.5s ease-out;
+  background: linear-gradient(90deg, #d4edda 0%, white 10%);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.new-indicator {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #28a745;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 10px;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.feed-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.feed-city {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.feed-time {
+  font-size: 12px;
+  color: #999;
+  font-weight: 500;
+}
+
+.feed-item-data {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.data-badge {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.data-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.data-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Temperature Badges */
+.data-badge.temp-cold {
+  background: #cce5ff;
+  color: #004085;
+}
+
+.data-badge.temp-moderate {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.data-badge.temp-hot {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Humidity Badges */
+.data-badge.humidity-low {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.data-badge.humidity-moderate {
+  background: #d4edda;
+  color: #155724;
+}
+
+.data-badge.humidity-high {
+  background: #cce5ff;
+  color: #004085;
+}
+
+/* Empty State */
+.feed-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: #666;
+}
+
+.feed-empty p {
+  margin: 10px 0;
+}
+
+.feed-hint {
+  font-size: 14px;
+  color: #999;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .live-feed {
+    height: 500px;
+  }
+
+  .feed-city {
+    font-size: 16px;
+  }
+
+  .feed-time {
+    font-size: 11px;
+  }
+
+  .data-badge {
+    min-width: 100px;
+    padding: 8px 10px;
+  }
+
+  .data-value {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # MySQL Database Service
+  mysql:
+    image: mysql:8.0
+    container_name: weather-api-mysql-dev
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: weather_db
+      MYSQL_USER: weather_user
+      MYSQL_PASSWORD: weather_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data_dev:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - weather-network
+
+  # Node.js Backend Service (Development mode with hot reload)
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: weather-api-backend-dev
+    restart: unless-stopped
+    environment:
+      PORT: 5000
+      DATABASE_URL: "mysql://weather_user:weather_password@mysql:3306/weather_db"
+      JWT_SECRET: "dev-secret-key-change-in-production-minimum-32-characters-required"
+      NODE_ENV: development
+    ports:
+      - "5000:5000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - weather-network
+    volumes:
+      # Mount source code for hot reloading
+      - ./backend/src:/app/src
+      - ./backend/prisma:/app/prisma
+      - /app/node_modules
+      - /app/dist
+    command: npm run dev
+
+  # React Frontend Service (Development mode with hot reload)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: weather-api-frontend-dev
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: "http://localhost:5000"
+      VITE_SOCKET_URL: "http://localhost:5000"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - weather-network
+    volumes:
+      # Mount source code for hot reloading
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - /app/node_modules
+
+# Named volumes for data persistence
+volumes:
+  mysql_data_dev:
+    driver: local
+
+# Network for service communication
+networks:
+  weather-network:
+    driver: bridge
